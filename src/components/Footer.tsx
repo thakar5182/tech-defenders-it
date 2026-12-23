@@ -82,8 +82,11 @@ export default function Footer() {
             <Link href="/services" className="hover:text-cyan transition-colors w-max">
               IT Services Suite →
             </Link>
+            <Link href="/projects" className="hover:text-cyan transition-colors w-max">
+              Client Projects →
+            </Link>
             <Link href="/about" className="hover:text-cyan transition-colors w-max">
-              Company & Vision →
+              Company &amp; Vision →
             </Link>
             <Link href="/team" className="hover:text-cyan transition-colors w-max">
               Leadership Team →
@@ -103,23 +106,29 @@ export default function Footer() {
             Core Domains
           </h5>
           <div className="flex flex-col gap-2 font-mono text-xs text-ink-dim">
-            <Link href="/services" className="hover:text-cyan transition-colors w-max">
+            <Link href="/software-development" className="hover:text-cyan transition-colors w-max">
               Custom Software Dev
             </Link>
-            <Link href="/services" className="hover:text-cyan transition-colors w-max">
-              Web & E-Commerce
+            <Link href="/website-development" className="hover:text-cyan transition-colors w-max">
+              Website Development
             </Link>
-            <Link href="/services" className="hover:text-cyan transition-colors w-max">
-              Mobile App Platforms
+            <Link href="/mobile-app-development" className="hover:text-cyan transition-colors w-max">
+              Mobile App Development
             </Link>
-            <Link href="/services" className="hover:text-cyan transition-colors w-max">
-              AI & Automation
+            <Link href="/ai-automation" className="hover:text-cyan transition-colors w-max">
+              AI &amp; Automation
             </Link>
-            <Link href="/services" className="hover:text-cyan transition-colors w-max">
-              Cloud & DevOps
+            <Link href="/erp-crm-development" className="hover:text-cyan transition-colors w-max">
+              ERP &amp; CRM Systems
             </Link>
-            <Link href="/services" className="hover:text-cyan transition-colors w-max">
-              Cybersecurity Layer
+            <Link href="/cloud-devops" className="hover:text-cyan transition-colors w-max">
+              Cloud &amp; DevOps
+            </Link>
+            <Link href="/cybersecurity-services" className="hover:text-cyan transition-colors w-max">
+              Cybersecurity Services
+            </Link>
+            <Link href="/ui-ux-design" className="hover:text-cyan transition-colors w-max">
+              UI/UX Design
             </Link>
           </div>
         </div>
@@ -132,7 +141,7 @@ export default function Footer() {
           <div className="flex flex-col gap-2 text-xs font-mono text-ink-dim mb-4">
             <div>
               <span className="text-ink-muted block text-[10px]">PHONE</span>
-              <a href={`tel:${COMPANY_CONTACT.phone}`} className="text-ink hover:text-cyan">
+              <a href="tel:+917600426578" className="text-ink hover:text-cyan">
                 {COMPANY_CONTACT.phone}
               </a>
             </div>

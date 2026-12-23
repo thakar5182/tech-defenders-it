@@ -1,34 +1,66 @@
 import type { Metadata } from "next";
+import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ReactNode } from "react";
 import { ClientLayout } from "@/components/ClientLayout";
+import { getRootGraphSchema, SITE_URL } from "@/lib/schema";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.techdefenderss.com'),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Tech Defenders IT | Cybersecurity & Web Solutions",
-    template: "%s | Tech Defenders IT"
+    default: "Tech Defenders | Software Development, Web, AI & Cybersecurity in Ahmedabad",
+    template: "%s | Tech Defenders",
   },
-  description: "Protecting businesses and securing tomorrow. Leading IT and Cybersecurity company providing penetration testing, web development, SOC monitoring, and enterprise tech solutions.",
-  keywords: ["Tech", "Tech Defenders", "Tech Defenders IT", "Cybersecurity", "Web Development", "IT Solutions Ahmedabad", "Penetration Testing", "Web Application Security", "IT Company"],
-  authors: [{ name: "Tech Defenders IT" }],
-  creator: "Tech Defenders IT",
+  description:
+    "Tech Defenders is an IT and software engineering company in Ahmedabad, Gujarat specializing in custom software, website development, mobile apps, AI automation, ERP/CRM, cloud DevOps, and cybersecurity.",
+  keywords: [
+    "Tech Defenders",
+    "Tech Defenders IT",
+    "Tech Defenders Ahmedabad",
+    "Software Development Company Ahmedabad",
+    "Website Development Company Ahmedabad",
+    "Mobile App Development Ahmedabad",
+    "Custom Software Development",
+    "ERP CRM Software Development",
+    "AI Automation Company",
+    "Cybersecurity Services Ahmedabad",
+    "SaaS Development Company India",
+  ],
+  authors: [{ name: "Tech Defenders", url: `${SITE_URL}/` }],
+  creator: "Tech Defenders",
+  publisher: "Tech Defenders",
   icons: {
-    icon: '/logo.png',
-    apple: '/logo.png',
+    icon: "/logo.png",
+    apple: "/logo.png",
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
-    url: "https://www.techdefenderss.com",
-    title: "Tech Defenders IT | Cybersecurity & Web Solutions",
-    description: "Enterprise-grade IT and cybersecurity solutions to protect your business and digital presence.",
-    siteName: "Tech Defenders IT",
+    locale: "en_IN",
+    url: `${SITE_URL}/`,
+    title: "Tech Defenders | Software Development, Web, AI & Cybersecurity",
+    description:
+      "Custom software, Next.js websites, mobile apps, ERP/CRM systems, AI automation, cloud DevOps, and cybersecurity services from Tech Defenders in Ahmedabad, India.",
+    siteName: "Tech Defenders",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tech Defenders IT | Cybersecurity & Web Solutions",
-    description: "Enterprise-grade IT and cybersecurity solutions to protect your business.",
+    title: "Tech Defenders | Software Development, Web, AI & Cybersecurity",
+    description:
+      "IT and software engineering company in Ahmedabad building custom software, web platforms, mobile apps, AI automation, and secure cloud infrastructure.",
   },
   robots: {
     index: true,
@@ -36,9 +68,9 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
 };
@@ -48,17 +80,18 @@ export default function RootLayout({
 }: Readonly<{
   children: ReactNode;
 }>) {
+  const rootSchema = getRootGraphSchema();
+
   return (
-    <html lang="en" className="dark">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html
+      lang="en"
+      className={`dark ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+    >
       <body className="font-sans bg-bg text-ink min-h-screen overflow-x-hidden">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(rootSchema) }}
+        />
         <ClientLayout>{children}</ClientLayout>
       </body>
     </html>

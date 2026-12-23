@@ -5,6 +5,17 @@ import { Reveal } from "@/components/Reveal";
 import { IT_SERVICES, COMPANY_CONTACT } from "@/data";
 import { soundManager } from "@/utils/audio";
 
+const SERVICE_ROUTE_MAP: Record<string, string> = {
+  "software-development": "/software-development",
+  "website-development": "/website-development",
+  "mobile-development": "/mobile-app-development",
+  "ai-automation": "/ai-automation",
+  "ui-ux-design": "/ui-ux-design",
+  "it-consulting": "/erp-crm-development",
+  "cloud-infrastructure": "/cloud-devops",
+  cybersecurity: "/cybersecurity-services",
+};
+
 export default function ServicesPage() {
   return (
     <div className="pt-28 pb-24 min-h-screen relative select-none">
@@ -86,7 +97,16 @@ export default function ServicesPage() {
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-white/10 mt-auto">
+                <div className="pt-3 border-t border-white/10 mt-auto flex flex-col gap-2">
+                  {SERVICE_ROUTE_MAP[service.id] && (
+                    <Link
+                      href={SERVICE_ROUTE_MAP[service.id]}
+                      onClick={() => soundManager.playClick()}
+                      className="w-full inline-flex items-center justify-center py-2 px-3 border border-cyan/30 hover:border-cyan bg-cyan/5 hover:bg-cyan/15 text-cyan font-mono text-xs tracking-wider transition-all"
+                    >
+                      EXPLORE DETAILS →
+                    </Link>
+                  )}
                   <Link
                     href={`/contact?service=${encodeURIComponent(service.title)}`}
                     onClick={() => soundManager.playClick()}

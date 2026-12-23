@@ -77,9 +77,9 @@ export default function ProjectsChapter({ onNavigate }: ProjectsChapterProps) {
                     className="p-3 border border-white/10 dark:border-white/10 light:border-slate-200 hover:border-cyan/50 bg-black/50 dark:bg-black/50 light:bg-white/70 transition-all group rounded-sm"
                   >
                     <div className="flex items-baseline justify-between mb-1">
-                      <h4 className="font-bold text-xs md:text-sm text-ink group-hover:text-cyan transition-colors">
+                      <h3 className="font-bold text-xs md:text-sm text-ink group-hover:text-cyan transition-colors">
                         {client.name}
-                      </h4>
+                      </h3>
                       <span className="font-mono text-[9px] text-cyan">VERIFIED</span>
                     </div>
                     <p className="text-[11px] text-ink-dim mb-1">
